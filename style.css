@@ -13,7 +13,7 @@ body {
     align-items: center;
     min-height: 100vh;
     background: #c1b09d;
-    color:rgb(218, 110, 9);
+    color:hsl(29, 83%, 51%);
 }
 
 .container {
@@ -56,12 +56,12 @@ select {
 button {
     width: 100%;
     padding: 12px;
-    background: #1a1a1a;
+    background: #ffffff;
     border-radius: 6px;
     border: none;
     cursor: pointer;
     font-size: 16px;
-    color: #fff;
+    color: #ffffff;
     font-weight: 500;
     margin-bottom: 20px;
     transition: 0.5s;
@@ -96,3 +96,30 @@ p a:hover {
     text-align: center;
     margin-bottom: 20px;
 }
+
+h1 {
+    font-size: 50px;
+}
+
+span {
+    color: #1d6429;
+}
+
+.box p {
+    font-size: 22px;
+}
+
+.box button {
+    width: 150px;
+    padding: 10px;
+    background: #1a1a1a;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: #fff;
+    font-weight: 500;
+    margin-top: 20px;
+    transition: 0.5s;
+}
+

@@ -6,7 +6,7 @@ $errors = [
     'login' => $_SESSION['login_error'] ?? null,
     'register' => $_SESSION['register_error'] ?? null
 ];
-$activeForm = $_SESSION['active_form'] ?? 'login';
+$activeForm = $_SESSION['active_form'] ?? 'login-form';
 
 unset($_SESSION['login_error']);
 unset($_SESSION['register_error']);
@@ -34,24 +34,24 @@ function isActiveForm($formName, $activeForm) {
 
 <body>
     <div class="container">
-        <div class="form-box <?= isActiveForm('login', $activeForm) ?>" id="login-form">
+        <div class="form-box <?= isActiveForm('login-form', $activeForm) ?>" id="login-form">
             <form action="login_register.php" method="post">
                 <h2>Login</h2>
                 <?= showError($errors['login']) ?>
                 <input type="email" name="email" placeholder="Email" required>
-                <input type="password" name="login" placeholder="Password" class="password-input" required>
+                <input type="password" name="password" placeholder="Password" class="password-input" required>
                 <button type="submit" name="login">Login</button>
                 <p>Don't have an account? <a href="#" onclick="showForm('register-form')">Register</a></p>
             </form>
         </div>
 
-        <div class="form-box <?= isActiveForm('register', $activeForm) ?>" id="register-form">
+        <div class="form-box <?= isActiveForm('register-form', $activeForm) ?>" id="register-form">
             <form action="login_register.php" method="post">
                 <h2>Register</h2>
                 <?= showError($errors['register']) ?>
                 <input type="text" name="name" placeholder="Full Name" required>
                 <input type="email" name="email" placeholder="Email" required>
-                <input type="password" name="register" placeholder="Password" class="password-input" required>
+                <input type="password" name="password" placeholder="Password" class="password-input" required>
                 <select name="role" required>
                     <option value="" disabled selected>Select Role</option>
                     <option value="admin">Admin</option>
