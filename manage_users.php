@@ -1,5 +1,11 @@
 <?php
 
+session_start();
+if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
+    header("Location: index.php");
+    exit();
+}
+
 include "config.php";
 $query = mysqli_query($conn, "SELECT * FROM users");
 
@@ -10,40 +16,57 @@ $query = mysqli_query($conn, "SELECT * FROM users");
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CRUD Operations</title>
+    <title>Manage Users</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+
+<body class="table-page">
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <h2>Admin Dashboard</h2>
+        <a href="logout.php" class="btn-logout">Logout</a>
+    </div>
+
+    <!-- White card -->
     <div class="container">
-        <h1>User List</h1>
-        <a href="add.php">Add New User</a>
+
+        <div class="table-header">
+            <h1>User List</h1>
+            <a href="manage_add.php" class="btn-add">+ Add New User</a>
+        </div>
 
         <table>
-            <tr>
-                <th>No.</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Address</th>
-                <th>Actions</th>
-            </tr>
-
-            <?php
-            $no = 1;
-            while ($user = mysqli_fetch_assoc($query)) : ?>
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Address</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php $no = 1; while ($user = mysqli_fetch_assoc($query)) : ?>
                 <tr>
                     <td><?= $no++ ?></td>
-                    <td><?= $user['name'] ?></td>
-                    <td><?= $user['email'] ?></td>
-                    <td><?= $user['phone'] ?></td>
-                    <td><?= $user['address'] ?></td>
+                    <td><?= htmlspecialchars($user['name']) ?></td>
+                    <td><?= htmlspecialchars($user['email']) ?></td>
+                    <td><?= htmlspecialchars($user['phone']) ?></td>
+                    <td><?= htmlspecialchars($user['address']) ?></td>
                     <td>
-                        <a href="edit.php?id=<?= $user['id'] ?>">Edit</a>
-                        <a href="action.php?delete&id=<?= $user['id'] ?>" class="btn-delete" onclick="return confirm('Are you sure you want to delete this user?')">Delete</a>
+                        <a href="manage_edit.php?id=<?= $user['id'] ?>">Edit</a>
+                        <a href="manage_action.php?delete&id=<?= $user['id'] ?>"
+                           class="btn-delete"
+                           onclick="return confirm('Delete this user?')">Delete</a>
                     </td>
                 </tr>
-            <?php endwhile; ?>
+                <?php endwhile; ?>
+            </tbody>
         </table>
+
     </div>
+
 </body>
 </html>

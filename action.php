@@ -18,7 +18,7 @@ if (isset($_POST['update'])) {
     $phone = $_POST['phone'];
     $address = $_POST['address'];
 
-    mysqli_query($conn, "INSERT INTO users (name, email, ohine, address) VALUES ('$name, '$email', '$phone', '$address')");
+    mysqli_query($conn, "UPDATE users SET name='$name', email='$email', phone='$phone', address='$address' WHERE id=$id");
     header("Location: index.php");
     exit;
 }
